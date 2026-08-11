@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Influencer work space | Instagram Influencer Registry</title>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Header with Logo and Register Now CTA Button -->
+  <header class="app-header" id="app-header">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-icon">
+          <i class="fab fa-instagram"></i>
+        </div>
+        <span>Influencer workspace</span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="#register-view" class="nav-cta-btn">
+          <span>Register Now</span>
+          <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Width Hero Section -->
+  <section class="hero-section">
+    <!-- Animated background glow blobs -->
+    <div class="hero-glow-blob blob-1"></div>
+    <div class="hero-glow-blob blob-2"></div>
+    
+    <div class="hero-container">
+      <!-- Left Column: Branding, CTA, Stats -->
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fab fa-instagram"></i>
+          <span>Instagram Collaboration Workspace</span>
+        </div>
+        <h1 class="hero-title">Connecting Micro & Nano Creators with Top Brands</h1>
+        <p class="hero-description">
+          We collect and match Instagram influencer talent to premium brand collaborations. Join our database for free and start earning from your content today.
+        </p>
+        
+        <div class="hero-actions">
+          <button type="button" id="hero-cta-register" class="hero-btn primary-btn">
+            <span>Register Now</span>
+            <i class="fas fa-user-plus"></i>
+          </button>
+        </div>
+        
+        <div class="hero-stats">
+          <div class="hero-stat-item">
+            <span class="stat-number">5K+</span>
+            <span class="stat-label">Creators Joined</span>
+          </div>
+          <div class="hero-stat-item">
+            <span class="stat-number">50+</span>
+            <span class="stat-label">Active Brands</span>
+          </div>
+          <div class="hero-stat-item">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Free to Join</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Right Column: Animated floating card badges -->
+      <div class="hero-visual">
+        <div class="floating-cards-wrapper">
+          <!-- Card 1 -->
+          <div class="floating-card card-1">
+            <div class="card-avatar">
+              <i class="fab fa-instagram"></i>
+            </div>
+            <div class="card-details">
+              <strong>@travel_bug</strong>
+              <span>Travel & Lifestyle</span>
+            </div>
+            <div class="card-badge">₹15K / Video</div>
+          </div>
+          
+          <!-- Card 2 -->
+          <div class="floating-card card-2">
+            <div class="card-avatar alt-avatar">
+              <i class="fab fa-instagram"></i>
+            </div>
+            <div class="card-details">
+              <strong>@foodie_explorer</strong>
+              <span>Food & Recipes</span>
+            </div>
+            <div class="card-badge">₹25K / Video</div>
+          </div>
+          
+          <!-- Card 3 -->
+          <div class="floating-card card-3">
+            <div class="card-avatar alt-avatar-2">
+              <i class="fab fa-instagram"></i>
+            </div>
+            <div class="card-details">
+              <strong>@tech_insights</strong>
+              <span>Gadgets & Tech</span>
+            </div>
+            <div class="card-badge">₹45K / Video</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+
+    <!-- Tab Content Area -->
+    <main>
+      
+      <!-- Panel 1: Registration Form -->
+      <section id="register-view" class="view-panel active">
+        <div class="glass-card">
+          <h2 class="form-title">Creator collabration work Form</h2>
+          <form id="influencer-form" novalidate>
+            
+            <!-- Live Profile Preview Header -->
+            <div class="form-header-profile">
+              <div class="form-avatar-wrapper" onclick="document.getElementById('avatar-file-input').click();" title="Click to upload custom profile picture" style="cursor: pointer; position: relative;">
+                <div class="form-avatar-ring">
+                  <img id="profile-preview-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJpbnN0YUdyYWQiIHgxPSIwJSIgeTE9IjEwMCUiIHgyPSIxMDAlIiB5Mj0iMCUiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmMDk0MzMiLz48c3RvcCBvZmZzZXQ9IjI1JSIgc3RvcC1jb2xvcj0iI2U2NjgzYyIvPjxzdG9wIG9mZnNldD0iNTAlIiBzdG9wLWNvbG9yPSIjZGMyNzQzIi8+PHN0b3Agb2Zmc2V0PSI3NSUiIHN0b3AtY29sb3I9IiNjYzIzNjYiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNiYzE4ODgiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0idXJsKCNpbnN0YUdyYWQpIi8+PHBhdGggZD0iTTUwIDI4YzcuMTYgMCA4IC4wMyAxMC44My4xNiAyLjYyLjEyIDQgLjU1IDUgMWE4LjMgOC4zIDAgMCAxIDQuNzggNC43OGMuNDEuOTMuODQgMi4zMy45NSA1IC4xMyAyLjgyLjE2IDMuNjYuMTYgMTAuODNzMCA4LS4xNiAxMC44M2MtLjExIDIuNjItLjU0IDQtLjk1IDVhOC4zIDguMyAwIDAgMS00Ljc4IDQuNzhjLS45My40MS0yLjMzLjg0LTUgLjk1LTIuODIgLjEzLTMuNjYuMTYtMTAuODMuMTZzLTggMC0xMC44My0uMTZjLTIuNjItLjExLTQtLjU0LTUtLjk1YTguMyA4LjMgMCAwIDEtNC43OC00Ljc4Yy0uNDEtLjkzLS44NC0yLjMzLS45NS01LS4xMy0yLjgyLS4xNi0zLjY2LS4xNi0xMC44M3MwIDgtLjE2LTEwLjgzYy4xMS0yLjYyLjU0LTQgLjk1LTVhOC4zIDguMyAwIDAgMSA0Ljc4LTQuNzhjLjkzLS40MSAyLjMzLS44NCA1LS45NSAyLjgyLS4xMyAzLjY2LS4xNiAxMC44My0uMTZtMC00Yy03LjI4IDAtOC4yLjAzLTExLjA2LjE2LTIuODYuMTMtNC44MS41OC02LjUyIDEuMjVhMTIuMyAxMi4zIDAgMCAwLTcuODkgNy44OWMuNjctMS43MSAxLjEyIDMuNjYgMS4yNSA2LjUyQzIzLjE0IDQxLjggMjMuMTEgNDIuNzIgMjMuMTEgNTdzMCA4LjIuMTYgMTEuMDZjLjEzIDIuODYuNTggNC44MSAxLjI1IDYuNTJhMTIuMyAxMi4zIDAgMCAwIDcuODkgNy44OWMxLjcxLjY3IDMuNjYgMS4xMiA2LjUyIDEuMjUgMi44Ni4xMyAzLjc4LjE2IDExLjA2LjE2czguMi0uMDMgMTEuMDYtLjE2YzIuODYtLjEzIDQuODEtLjU4IDYuNTItMS4yNWExMi4zIDEyLjMgMCAwIDAgNy44OS03Ljg5Yy42Ny0xLjcxIDEuMTItMy42NiAxLjI1LTYuNTIuMTMtMi44Ni4xNi0zLjc4LjE2LTExLjA2czAtOC4yLS4xNi0xMS4wNmMtLjEzLTIuODYuNTgtNC44MSAxLjI1LTYuNTJhMTIuMyAxMi4zIDAgMCAwLTcuODktNy44OWMtMS43MS0uNjctMy42Ni0uMTItNi41Mi0xLjI1QzU4LjIgMjQuMTQgNTcuMjggMjQuMTEgNTAgMjQuMTF6IiBmaWxsPSIjZmZmZmZmIi8+PHBhdGggZD0iTTUwIDM2LjY5QTEzLjMxIDEzLjMxIDAgMSAwIDYzLjMxIDUwIDEzLjMgMTMuMyAwIDAgMCA1MCAzNi42OXptMCAyMi42MkE5LjMxIDkuMzEgMCAxIDEgNTkuMzEgNTAgOS4zMiA5LjMyIDAgMCAxIDUwIDU5LjMxeiIgZmlsbD0iI2ZmZmZmZiIvPjxjaXJjbGUgY3g9IjYzLjkiIGN5PSIzNi4xIiByPSIzLjExIiBmaWxsPSIjZmZmZmZmIi8+PC9zdmc+" alt="">
+                  <div class="avatar-edit-badge">
+                    <i class="fas fa-camera"></i>
+                  </div>
+                </div>
+                <input type="file" id="avatar-file-input" style="display: none;" accept="image/*">
+              </div>
+              <div class="form-profile-info">
+                <h3 id="profile-preview-name">New Creator</h3>
+                <span id="profile-preview-handle">@username</span>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              
+              <!-- Input: Name -->
+              <div class="form-group">
+                <label for="name">
+                  <i class="far fa-user"></i> Full Name / Brand Title
+                </label>
+                <div class="input-wrapper">
+                  <input type="text" id="name" class="form-input" placeholder="e.g. Jane Doe" autocomplete="name">
+                  <i class="far fa-user"></i>
+                </div>
+                <div class="error-msg"></div>
+              </div>
+
+              <!-- Input: Email -->
+              <div class="form-group">
+                <label for="email">
+                  <i class="far fa-envelope"></i> Email Address
+                </label>
+                <div class="input-wrapper">
+                  <input type="email" id="email" class="form-input" placeholder="e.g. creator@domain.com" autocomplete="email">
+                  <i class="far fa-envelope"></i>
+                </div>
+                <div class="error-msg"></div>
+              </div>
+
+              <!-- Input: Instagram Profile Link -->
+              <div class="form-group">
+                <label for="instagramLink">
+                  <i class="fab fa-instagram"></i> Instagram Profile Link
+                </label>
+                <div class="input-wrapper">
+                  <input type="url" id="instagramLink" class="form-input" placeholder="e.g. https://instagram.com/username">
+                  <i class="fab fa-instagram"></i>
+                </div>
+                <div class="error-msg"></div>
+              </div>
+
+              <!-- Input: Phone -->
+              <div class="form-group">
+                <label for="phone">
+                  <i class="fas fa-phone-alt"></i> Phone Number
+                </label>
+                <div class="input-wrapper">
+                  <input type="tel" id="phone" class="form-input" placeholder="e.g. +1 (555) 019-2834">
+                  <i class="fas fa-phone-alt"></i>
+                </div>
+                <div class="error-msg"></div>
+              </div>
+
+              <!-- Input: Page Content Niche -->
+              <div class="form-group">
+                <label for="niche">
+                  <i class="fas fa-tags"></i> Page Content Niche
+                </label>
+                <div class="input-wrapper custom-select-wrapper">
+                  <div class="custom-select-trigger" tabindex="0">
+                    <span class="trigger-text" style="color: var(--text-muted);">Select Niche Category</span>
+                    <i class="fas fa-chevron-down select-arrow"></i>
+                  </div>
+                  <input type="hidden" id="niche" name="niche" value="">
+                  <ul class="custom-options">
+                    <li class="custom-option" data-value="travel">
+                      <i class="fas fa-plane"></i> Travel & Adventure
+                    </li>
+                    <li class="custom-option" data-value="food">
+                      <i class="fas fa-utensils"></i> Food & Recipes
+                    </li>
+                    <li class="custom-option" data-value="tech">
+                      <i class="fas fa-laptop"></i> Tech & Gadgets
+                    </li>
+                    <li class="custom-option" data-value="comedy">
+                      <i class="fas fa-laugh-squint"></i> Comedy & Reels
+                    </li>
+                    <li class="custom-option" data-value="vlogs">
+                      <i class="fas fa-video"></i> Daily Vlogs
+                    </li>
+                    <li class="custom-option" data-value="fashion">
+                      <i class="fas fa-tshirt"></i> Fashion & Beauty
+                    </li>
+                    <li class="custom-option" data-value="lifestyle">
+                      <i class="fas fa-home"></i> Lifestyle & Decor
+                    </li>
+                    <li class="custom-option" data-value="gaming">
+                      <i class="fas fa-gamepad"></i> Gaming & Esports
+                    </li>
+                    <li class="custom-option" data-value="fitness">
+                      <i class="fas fa-dumbbell"></i> Fitness & Sports
+                    </li>
+                    <li class="custom-option" data-value="education">
+                      <i class="fas fa-graduation-cap"></i> Education & Finance
+                    </li>
+                    <li class="custom-option" data-value="art">
+                      <i class="fas fa-palette"></i> Art & Photography
+                    </li>
+                    <li class="custom-option" data-value="parenting">
+                      <i class="fas fa-baby"></i> Parenting & Family
+                    </li>
+                    <li class="custom-option" data-value="music">
+                      <i class="fas fa-music"></i> Music & Dance
+                    </li>
+                    <li class="custom-option" data-value="entertainment">
+                      <i class="fas fa-film"></i> Movies & Entertainment
+                    </li>
+                    <li class="custom-option" data-value="other">
+                      <i class="fas fa-hashtag"></i> Other Content Niche
+                    </li>
+                  </ul>
+                  <i class="fas fa-tags select-icon"></i>
+                </div>
+                <div class="error-msg"></div>
+              </div>
+
+              <!-- Input: Followers Count -->
+              <div class="form-group">
+                <label for="followers">
+                  <i class="fas fa-users"></i> Followers Count
+                </label>
+                <div class="input-wrapper">
+                  <input type="number" id="followers" class="form-input" placeholder="e.g. 150000" min="0">
+                  <i class="fas fa-hashtag"></i>
+                </div>
+                <div class="error-msg"></div>
+              </div>
+
+              <!-- Input: Per Video Minimum & Maximum Amount -->
+              <div class="form-group full-width">
+                <label>
+                  <i class="fas fa-rupee-sign"></i> Per Video Budget Rate
+                </label>
+                <div class="rate-inputs-container">
+                  
+                  <!-- Min Rate -->
+                  <div class="form-group">
+                    <div class="input-wrapper">
+                      <input type="number" id="minRate" class="form-input" placeholder="Min Amount (₹)" min="0">
+                      <i class="fas fa-arrow-down"></i>
+                    </div>
+                    <div class="error-msg"></div>
+                  </div>
+
+                  <!-- Max Rate -->
+                  <div class="form-group">
+                    <div class="input-wrapper">
+                      <input type="number" id="maxRate" class="form-input" placeholder="Max Amount (₹)" min="0">
+                      <i class="fas fa-arrow-up"></i>
+                    </div>
+                    <div class="error-msg"></div>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn-submit">
+              <span>Submit Influencer Data</span>
+              <i class="fas fa-arrow-right"></i>
+            </button>
+            
+            <!-- Success Banner -->
+            <div id="success-banner" class="success-banner">
+              <i class="fas fa-check-circle"></i>
+              <div>
+                <strong>Success!</strong> Influencer data has been registered and directory updated.
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Benefits Carousel -->
+        <div class="glass-card benefits-carousel-container" id="benefits-section">
+          <h3 class="carousel-title">Why Join Our Workspace?</h3>
+          <div class="carousel-slider">
+            <div class="carousel-track">
+              
+              <!-- Slide 1 -->
+              <div class="carousel-slide active">
+                <div class="slide-icon"><i class="fas fa-handshake"></i></div>
+                <h4>Exclusive Brand Collaborations</h4>
+                <p>Gain access to paid campaign work from top global brands looking for micro and nano creators.</p>
+              </div>
+              
+              <!-- Slide 2 -->
+              <div class="carousel-slide">
+                <div class="slide-icon"><i class="fas fa-coins"></i></div>
+                <h4>Earn Passive Income</h4>
+                <p>Monetize your creative content and get paid reliable market rates per video or campaign post.</p>
+              </div>
+              
+              <!-- Slide 3 -->
+              <div class="carousel-slide">
+                <div class="slide-icon"><i class="fas fa-chart-line"></i></div>
+                <h4>Grow Your Personal Brand</h4>
+                <p>Expand your audience outreach, improve content quality, and network with agency professionals.</p>
+              </div>
+              
+              <!-- Slide 4 -->
+              <div class="carousel-slide">
+                <div class="slide-icon"><i class="fas fa-bolt"></i></div>
+                <h4>No Fees or Hassles</h4>
+                <p>It's completely free to join our database. We handle the client agreements and prompt payments.</p>
+              </div>
+              
+            </div>
+            
+            <!-- Controls -->
+            <button class="carousel-control prev" type="button" aria-label="Previous Slide"><i class="fas fa-chevron-left"></i></button>
+            <button class="carousel-control next" type="button" aria-label="Next Slide"><i class="fas fa-chevron-right"></i></button>
+            
+            <!-- Indicators -->
+            <div class="carousel-indicators">
+              <span class="indicator active" data-slide="0"></span>
+              <span class="indicator" data-slide="1"></span>
+              <span class="indicator" data-slide="2"></span>
+              <span class="indicator" data-slide="3"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+    </main>
+  </div>
+
+  <!-- Attractive Footer -->
+  <footer class="app-footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <i class="fab fa-instagram"></i>
+          <span>Influencer workspace</span>
+        </div>
+        <p class="footer-tagline">Connecting micro & nano Instagram creators with top global brands for collaborative success.</p>
+      </div>
+      
+      <div class="footer-links">
+        <div class="footer-link-group">
+          <h5>Platform</h5>
+          <a href="#register-view" class="footer-link">Register Now</a>
+          <a href="#benefits-section" class="footer-link">Benefits</a>
+        </div>
+        <div class="footer-link-group">
+          <h5>Legal</h5>
+          <a href="#" class="footer-link modal-trigger-privacy">Privacy Policy</a>
+          <a href="#" class="footer-link modal-trigger-terms">Terms of Service</a>
+        </div>
+        <div class="footer-link-group">
+          <h5>Contact</h5>
+          <a href="mailto:quadifly@gmail.com" class="footer-link">quadifly@gmail.com</a>
+          <div class="footer-socials">
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2026 Influencer workspace. All rights reserved.</p>
+      <p class="footer-maker">Made with <i class="fas fa-heart text-danger"></i> in India</p>
+    </div>
+  </footer>
+
+  <!-- Privacy Policy Modal -->
+  <div class="modal-backdrop" id="privacy-modal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <i class="fas fa-user-shield modal-icon"></i>
+          <div>
+            <h3>Privacy Policy</h3>
+            <p>Last updated: August 2026</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" data-close-modal="privacy-modal" aria-label="Close modal">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>Welcome to <strong>Influencer workspace</strong>. Your privacy is paramount to us. This Privacy Policy outlines how we collect, use, and safeguard your information when you interact with our platform.</p>
+        
+        <h4>1. Information We Collect</h4>
+        <p>When you register on our platform as a content creator, we may collect the following personal and professional details:</p>
+        <ul>
+          <li>Full Name / Brand Title</li>
+          <li>Email Address (e.g. contact via quadifly@gmail.com)</li>
+          <li>Instagram Profile URL & Public Handle</li>
+          <li>Phone Number & WhatsApp Contact</li>
+          <li>Content Niche Category & Audience Metrics (Followers Count)</li>
+          <li>Per Video Budget Rates & Commercial Pricing</li>
+        </ul>
+
+        <h4>2. How We Use Your Information</h4>
+        <p>We use your provided information solely for brand collaboration matching and workspace administrative purposes, including:</p>
+        <ul>
+          <li>Connecting micro & nano Instagram creators with top global brands for paid campaigns.</li>
+          <li>Validating creator profiles and facilitating direct collaboration outreach.</li>
+          <li>Sending campaign invitations, rate quotes, and workflow updates via email or WhatsApp.</li>
+        </ul>
+
+        <h4>3. Data Storage & Protection</h4>
+        <p>We implement robust security measures to protect your creator profile data against unauthorized access, alteration, or disclosure. We do not sell your personal contact details to third-party data brokers.</p>
+
+        <h4>4. Your Rights & Choices</h4>
+        <p>You reserve the right to request updates, modifications, or complete removal of your profile from our database at any time. To exercise these rights, please contact our support team at <a href="mailto:quadifly@gmail.com">quadifly@gmail.com</a>.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-modal-close" data-close-modal="privacy-modal">I Understand</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Terms and Conditions Modal -->
+  <div class="modal-backdrop" id="terms-modal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <i class="fas fa-file-contract modal-icon"></i>
+          <div>
+            <h3>Terms and Conditions</h3>
+            <p>Last updated: August 2026</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" data-close-modal="terms-modal" aria-label="Close modal">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>These Terms and Conditions govern your access to and use of <strong>Influencer workspace</strong>. By registering as a creator or accessing our platform, you agree to comply with these terms.</p>
+
+        <h4>1. Eligibility & Account Integrity</h4>
+        <p>By registering on Influencer workspace, you certify that:</p>
+        <ul>
+          <li>You are the legitimate owner or authorized manager of the submitted Instagram handle.</li>
+          <li>All information provided (follower count, niche, rates, contact details) is truthful and accurate.</li>
+          <li>You are at least 18 years of age or possess legal parental consent.</li>
+        </ul>
+
+        <h4>2. Creator Obligations</h4>
+        <p>Creators participating in brand collaborations agree to deliver sponsored content according to campaign briefs, deadlines, and brand guidelines in a professional manner.</p>
+
+        <h4>3. Payments & Fees</h4>
+        <p>Joining the Influencer workspace registry is 100% free for creators. Campaign payouts and budget terms are negotiated transparently prior to campaign commencement.</p>
+
+        <h4>4. Intellectual Property Rights</h4>
+        <p>Creators retain full ownership of their original creative assets, granting brands limited promotional usage rights as defined in individual campaign agreements.</p>
+
+        <h4>5. Contact & Support</h4>
+        <p>For questions or inquiries regarding these Terms and Conditions, please contact us at <a href="mailto:quadifly@gmail.com">quadifly@gmail.com</a>.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-modal-close" data-close-modal="terms-modal">Accept & Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main JavaScript Engine -->
+  <script src="app.js"></script>
+</body>
+</html>
