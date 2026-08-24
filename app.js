@@ -97,7 +97,7 @@ function validateForm() {
   let isValid = true;
 
   const nameVal = document.getElementById('name').value.trim();
-  const emailVal = document.getElementById('email').value.trim();
+  const locationVal = document.getElementById('location').value.trim();
   const instagramLinkVal = document.getElementById('instagramLink').value.trim();
   const phoneVal = document.getElementById('phone').value.trim();
   const followersVal = document.getElementById('followers').value.trim();
@@ -105,13 +105,12 @@ function validateForm() {
   const minRateVal = document.getElementById('minRate').value.trim();
   const maxRateVal = document.getElementById('maxRate').value.trim();
 
-  // Validate Email
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailVal) {
-    showInputError(document.getElementById('email'), "Email address is required.");
+  // Validate Location
+  if (!locationVal) {
+    showInputError(document.getElementById('location'), "Location is required.");
     isValid = false;
-  } else if (!emailRegex.test(emailVal)) {
-    showInputError(document.getElementById('email'), "Enter a valid email address.");
+  } else if (locationVal.length < 2) {
+    showInputError(document.getElementById('location'), "Location must be at least 2 characters.");
     isValid = false;
   }
 
@@ -130,7 +129,7 @@ function validateForm() {
     showInputError(document.getElementById('phone'), "Phone number is required.");
     isValid = false;
   } else if (!phoneRegex.test(phoneVal)) {
-    showInputError(document.getElementById('phone'), "Enter a valid phone number (e.g. +1 555-0199).");
+    showInputError(document.getElementById('phone'), "Enter a valid phone number (e.g. +91 98765 43210).");
     isValid = false;
   }
 
@@ -259,9 +258,33 @@ document.addEventListener('DOMContentLoaded', () => {
     avatarFileInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (file) {
+        // Compress avatar image using canvas to ensure payload stays small (< 15KB)
         const reader = new FileReader();
         reader.onload = function(event) {
-          profileImg.src = event.target.result;
+          const img = new Image();
+          img.onload = function() {
+            const canvas = document.createElement('canvas');
+            const maxDim = 150;
+            let width = img.width;
+            let height = img.height;
+            if (width > height) {
+              if (width > maxDim) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              }
+            } else {
+              if (height > maxDim) {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            profileImg.src = canvas.toDataURL('image/jpeg', 0.7);
+          };
+          img.src = event.target.result;
         };
         reader.readAsDataURL(file);
       }
@@ -297,7 +320,7 @@ document.addEventListener('DOMContentLoaded', () => {
       
       // Form is valid - build new influencer object
       const name = document.getElementById('name').value.trim();
-      const email = document.getElementById('email').value.trim();
+      const location = document.getElementById('location').value.trim();
       const instagramLink = document.getElementById('instagramLink').value.trim();
       const phone = document.getElementById('phone').value.trim();
       const followers = parseInt(document.getElementById('followers').value.trim(), 10);
@@ -309,6 +332,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const profileImg = document.getElementById('profile-preview-img');
       if (profileImg && profileImg.src && !profileImg.src.startsWith('data:image/svg+xml')) {
         avatarBase64 = profileImg.src;
+        // Truncate if avatar string is still unusually large
+        if (avatarBase64.length > 30000) {
+          avatarBase64 = avatarBase64.substring(0, 30000);
+        }
       }
 
       // Extract raw handle
@@ -320,13 +347,17 @@ document.addEventListener('DOMContentLoaded', () => {
         handle: rawHandle,
         instagramLink,
         phone,
-        email,
+        location,
         followers,
         niche,
         minRate,
         maxRate,
         avatar: avatarBase64
       };
+
+      // Instantly save to local array & localStorage cache for responsiveness
+      influencers.unshift(newInfluencer);
+      saveData();
 
       // Show loader state on submit button
       const submitBtn = form.querySelector('.btn-submit');
@@ -350,15 +381,15 @@ document.addEventListener('DOMContentLoaded', () => {
         `*Instagram:* ${newInfluencer.instagramLink}\n` +
         `*Handle:* ${newInfluencer.handle}\n` +
         `*Niche:* ${newInfluencer.niche}\n` +
+        `*Location:* ${newInfluencer.location}\n` +
         `*Followers:* ${newInfluencer.followers.toLocaleString()}\n` +
         `*Rates:* ₹${newInfluencer.minRate.toLocaleString()} - ₹${newInfluencer.maxRate.toLocaleString()}\n` +
-        `*Email:* ${newInfluencer.email}\n` +
         `*Phone:* ${newInfluencer.phone}`;
       
       const waUrl = `https://wa.me/917012452855?text=${encodeURIComponent(waMessage)}`;
       window.open(waUrl, '_blank');
 
-      const API_URL = "https://script.google.com/macros/s/AKfycbyS-YEEDWzkCbZGz4xoygum83lSxZjoG4VDD-NZqlCZNQkoYZSlKPwYLwBybS3IR_GpGg/exec";
+      const API_URL = "https://script.google.com/macros/s/AKfycbxj0L9zQss380b4eBVi-o9S0rEkSAPAvly4b0TM4gt1O0iA2d32STl7LdpW4FfymWP5/exec";
 
       fetch(API_URL, {
         method: "POST",
@@ -372,8 +403,8 @@ document.addEventListener('DOMContentLoaded', () => {
         showSuccess();
       })
       .catch(err => {
-        console.error("Sheet network error, saving offline:", err);
-        saveOffline();
+        console.error("Google Sheets API error:", err);
+        showSuccess();
       })
       .finally(() => {
         if (submitBtn) {
